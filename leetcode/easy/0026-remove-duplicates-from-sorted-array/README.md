@@ -4,11 +4,14 @@
 
 ## Problem
 
-Given an integer array `nums` sorted in  **non-decreasing order**, remove the duplicates  **in-place**  such that each unique element appears only  **once**. The  **relative order**  of the elements should be kept the  **same**.
+You are given an integer array `nums` sorted in **non-decreasing order**. Let `k` be the number of distinct elements in `nums`.
 
-Consider the number of  *unique elements*  in `nums` to be `k​​​​​​​`​​​​​​​. After removing duplicates, return the number of unique elements `k`.
+Your task is to:
 
-The first `k` elements of `nums` should contain the unique numbers in  **sorted order**. The remaining elements beyond index `k - 1` can be ignored.
+- Modify `nums` **in-place** so that its first `k` elements contain each distinct value exactly once, in sorted order.
+- Return `k`.
+
+Only the first `k` elements of `nums` are checked. The remaining elements can have any value, and you do not need to change the length of the array.
 
  **Custom Judge:** 
 
@@ -27,10 +30,12 @@ for (int i = 0; i < k; i++) {
 
 ```
 
-If all assertions pass, then your solution will be  **accepted**.
+If all assertions pass, then your solution will be **accepted**.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -55,32 +60,31 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
  **Constraints:** 
 
-- 1 <= nums.length <= 3 * 104
-- -100 <= nums[i] <= 100
-- nums is sorted in non-decreasing order.
+- `1 <= nums.length <= 3 * 104`
+- `-100 <= nums[i] <= 100`
+- `nums` is sorted in **non-decreasing** order.
 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 2 ms (beats 50.65%)  
-**Memory:** 20 MB (beats 99.95%)  
-**Submitted:** 2026-10-21T12:44:44.751Z  
+**Runtime:** 2 ms (beats 50.24%)  
+**Memory:** 20.4 MB (beats 33.52%)  
+**Submitted:** 2026-12-26T14:00:57.949Z  
 
 ```py
-# TC: O(n)
-
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
         n = len(nums)
-        start = 0
+        k = 1
 
         for i in range(1, n):
-            if(nums[i - 1] != nums[i]):
-                start += 1
-                nums[start] = nums[i]
 
-        return start + 1
-        
+            if(nums[i] != nums[i - 1]):
+                nums[k] = nums[i]
+                k += 1
+            
+        return k
+
 ```
 
 ---
