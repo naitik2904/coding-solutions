@@ -1,6 +1,5 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        n = len(str)
         map = {}
 
         for str in strs:
