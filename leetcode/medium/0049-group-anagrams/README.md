@@ -45,14 +45,13 @@ Python3
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19.2 MB  
-**Submitted:** 2026-12-29T09:45:28.076Z  
+**Runtime:** 11 ms (beats 88.81%)  
+**Memory:** 21.9 MB (beats 65.97%)  
+**Submitted:** 2026-12-29T09:45:33.432Z  
 
 ```py
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        n = len(str)
         map = {}
 
         for str in strs:
