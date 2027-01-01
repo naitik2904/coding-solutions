@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given an integer array `nums`, find the subarray with the largest sum, and return  *its sum*.
+Given an integer array `nums`, find the subarray with the largest sum, and return *its sum*.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -39,35 +41,34 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -104 <= nums[i] <= 104
+- `1 <= nums.length <= 105`
+- `-104 <= nums[i] <= 104`
 
  
 
- **Follow up:**  If you have figured out the `O(n)` solution, try coding another solution using the  **divide and conquer**  approach, which is more subtle.
+ **Follow up:** If you have figured out the `O(n)` solution, try coding another solution using the **divide and conquer** approach, which is more subtle.
 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 33 ms (beats 67.65%)  
-**Memory:** 31.5 MB (beats 44.08%)  
-**Submitted:** 2026-10-21T14:30:27.757Z  
+**Runtime:** 29 ms (beats 78.88%)  
+**Memory:** 31.5 MB (beats 10.19%)  
+**Submitted:** 2027-01-01T08:13:43.402Z  
 
 ```py
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
         n = len(nums)
-        maxSum = float('-inf')
+        maxSum = float("-inf")
         sum = 0
 
-        for i in range(0, n):
-
-            sum += nums[i]
-            maxSum = max(sum, maxSum)
+        for num in nums:
+            sum +=num
+            maxSum = max(maxSum,sum)
             
             if(sum < 0):
                 sum = 0
-
+        
         return maxSum
         
 ```
